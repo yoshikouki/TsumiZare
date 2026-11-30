@@ -30,7 +30,7 @@
         "@testing-library/react": "^16.3.3",
         "@types/bun": "latest",
         "@types/node": "^26",
-        "@types/react": "19.3.0",
+        "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react": "^6.0.1",
         "@vitejs/plugin-rsc": "^0.5.39",
@@ -47,7 +47,7 @@
       "version": "0.1.0",
       "devDependencies": {
         "@types/bun": "latest",
-        "@types/react": "^19.3.0",
+        "@types/react": "^19.3.3",
         "typescript": "^7.0.2",
       },
       "peerDependencies": {
