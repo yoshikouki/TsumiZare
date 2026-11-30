@@ -168,6 +168,25 @@ test("surviving rows fall two pitches and the next piece moves on the first fram
   await expect(board.locator(FLASH)).toHaveCount(0);
 });
 
+test("pressing down on a grounded block leaves the board still", async ({
+  page,
+}) => {
+  await start(page);
+  await prepareTwoLineClear(page);
+  // The grid inside the board is what the piece feedback moves.
+  const grid = page.locator(`${BOARD} > div`);
+  await grid.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished))
+  );
+
+  const motions = await grid.evaluate((element) => {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
+    return element.getAnimations().length;
+  });
+
+  expect(motions).toBe(0);
+});
+
 test("a second clear preserves the position of every row still falling", async ({
   page,
 }) => {
