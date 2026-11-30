@@ -7,10 +7,11 @@ import type {
 } from "blocky-game";
 import { type RefObject, useEffect } from "react";
 
-const NUDGES: Record<Direction, string> = {
+// A move blocked by the floor is part of ordinary play, so it leaves the
+// board still.
+const NUDGES: Partial<Record<Direction, string>> = {
   left: "-2px 0",
   right: "2px 0",
-  down: "0 2px",
   up: "0 -2px",
 };
 
@@ -89,9 +90,10 @@ export function usePieceFeedback(
       for (const event of events) {
         // A held key repeats the blocked move. One nudge plays out before
         // the next, and it adds to a sink instead of replacing it.
-        if (event.type === "blocked" && nudge?.playState !== "running") {
+        const offset = event.type === "blocked" && NUDGES[event.direction];
+        if (offset && nudge?.playState !== "running") {
           nudge = board.animate(
-            { translate: ["0 0", NUDGES[event.direction], "0 0"] },
+            { translate: ["0 0", offset, "0 0"] },
             { composite: "add", duration: 180, easing: "ease-out" }
           );
         }
