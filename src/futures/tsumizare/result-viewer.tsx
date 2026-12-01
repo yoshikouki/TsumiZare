@@ -74,6 +74,15 @@ const canvasToBlob = (canvas: HTMLCanvasElement): Promise<Blob | null> =>
 
 const imageFileName = () => `TsumiZare-result-${new Date().toISOString()}.png`;
 
+function saveImage(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
 export const ResultViewer = ({
   score,
   filledCellsNumber,
@@ -88,25 +97,20 @@ export const ResultViewer = ({
       return;
     }
 
-    if (navigator.share) {
-      try {
-        const file = new File([blob], imageFileName(), {
-          type: "image/png",
-        });
-        await navigator.share({
-          files: [file],
-          title: `TsumiZare Result: ${new Date().toISOString()} points`,
-          text: `あー楽しかった！ #TsumiZare \n ${appUrl}`,
-        });
-        console.log("Shared successfully");
-      } catch (error) {
-        console.error("Failed to share:", error);
-      }
-    } else {
-      console.log("Sharing is not supported");
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.click();
+    const file = new File([blob], imageFileName(), { type: "image/png" });
+    if (!(navigator.share && navigator.canShare?.({ files: [file] }))) {
+      saveImage(blob, file.name);
+      return;
+    }
+
+    try {
+      await navigator.share({
+        files: [file],
+        title: `TsumiZare Result: ${score} points`,
+        text: `あー楽しかった！ #TsumiZare \n ${appUrl}`,
+      });
+    } catch (error) {
+      console.error("Failed to share:", error);
     }
   };
 
@@ -117,10 +121,7 @@ export const ResultViewer = ({
       return;
     }
 
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = imageFileName();
-    link.click();
+    saveImage(blob, imageFileName());
   };
 
   return (
