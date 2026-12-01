@@ -29,6 +29,13 @@ app.use(
   })
 );
 
+app.use("*", async (c, next) => {
+  await next();
+  if (c.res.headers.get("Content-Type")?.split(";")[0] === "text/html") {
+    c.header("Cache-Control", "private, no-cache");
+  }
+});
+
 app.use(
   "*",
   rscRenderer<AppEnv>(

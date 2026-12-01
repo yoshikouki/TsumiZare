@@ -32,6 +32,12 @@ async function verifyDeployment() {
     ["/", "/modes/no-tick"].map(async (path) => {
       const html = await get(path);
       assert(html.headers.get("content-type")?.includes("text/html"));
+      // A version-only check verifies a rollback to a potentially older policy.
+      if (expectedGitSha || !expectedVersionId) {
+        assert.equal(html.headers.get("cache-control"), "private, no-cache");
+      }
+      assert.equal(html.headers.get("etag"), null);
+      assert.equal(html.headers.get("last-modified"), null);
       const body = await html.text();
       assert(body.includes("TsumiZare"));
       const assets = [
