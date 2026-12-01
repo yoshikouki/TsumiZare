@@ -7,10 +7,12 @@ export function Document({
   children,
   pathname,
   analytics,
+  nonce,
 }: {
   children: ReactNode;
   pathname: string;
   analytics: boolean;
+  nonce?: string;
 }) {
   return (
     <html lang="ja">
@@ -61,6 +63,7 @@ export function Document({
         {analytics ? (
           <script
             defer
+            nonce={nonce}
             src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon={JSON.stringify({
               token: "d15d033a2ea2465e9b6dfe96c3d6efe1",
