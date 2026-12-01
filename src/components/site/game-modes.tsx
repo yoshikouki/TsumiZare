@@ -19,8 +19,8 @@ export const GameModes = () => (
           <CardDescription>標準モード</CardDescription>
         </CardHeader>
         <CardFooter>
-          <Button type="button" className="w-full">
-            遊ぶ
+          <Button asChild className="w-full">
+            <span>遊ぶ</span>
           </Button>
         </CardFooter>
       </Card>
@@ -37,8 +37,8 @@ export const GameModes = () => (
           積み木遊びのように楽しめる、子ども向けのモードです。
         </CardContent>
         <CardFooter>
-          <Button type="button" className="w-full">
-            遊ぶ
+          <Button asChild className="w-full">
+            <span>遊ぶ</span>
           </Button>
         </CardFooter>
       </Card>
