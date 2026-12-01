@@ -36,15 +36,16 @@ test("back and forward restore the paused game and it can resume", async ({
       );
     };
 
-    let departedBoard: string | undefined;
-    window.addEventListener("pagehide", () => {
-      departedBoard = snapshot();
+    let frozenBoard: string | undefined;
+    // The game pauses on visibilitychange before Chromium freezes the page.
+    document.addEventListener("freeze", () => {
+      frozenBoard = snapshot();
       delete document.documentElement.dataset.restored;
     });
     window.addEventListener("pageshow", (event) => {
       const { dataset } = document.documentElement;
       dataset.restored = String(event.persisted);
-      dataset.boardPreserved = String(snapshot() === departedBoard);
+      dataset.boardPreserved = String(snapshot() === frozenBoard);
     });
     document.addEventListener("securitypolicyviolation", (event) => {
       console.error(
@@ -70,6 +71,7 @@ test("back and forward restore the paused game and it can resume", async ({
     Promise.resolve()
   );
   await expect(board.locator('[data-state="filled"]').first()).toBeVisible();
+  await expect(active).toBeVisible();
 
   const root = page.locator("html");
   const resume = page.getByRole("button", { name: "再開", exact: true });
