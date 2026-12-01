@@ -98,7 +98,10 @@ export const ResultViewer = ({
     }
 
     const file = new File([blob], imageFileName(), { type: "image/png" });
-    if (!(navigator.share && navigator.canShare?.({ files: [file] }))) {
+    if (
+      typeof navigator.share !== "function" ||
+      !navigator.canShare?.({ files: [file] })
+    ) {
       saveImage(blob, file.name);
       return;
     }
