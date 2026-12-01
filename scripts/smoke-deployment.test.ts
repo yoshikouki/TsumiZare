@@ -14,9 +14,13 @@ function waitForPair() {
   };
 }
 
-test.each([false, true])(
-  "deployment check fetches independent resources concurrently (retry: %p)",
-  async (retry) => {
+test.each([
+  { retry: false, rollback: false },
+  { retry: true, rollback: false },
+  { retry: false, rollback: true },
+])(
+  "deployment check fetches independent resources concurrently (%p)",
+  async ({ retry, rollback }) => {
     const waitForPages = waitForPair();
     const waitForHomeAssets = waitForPair();
     const waitForModeAssets = waitForPair();
@@ -53,7 +57,14 @@ test.each([false, true])(
             const name = pathname === "/" ? "home" : "mode";
             return new Response(
               `TsumiZare <script src="/assets/${name}.js"></script><link href='/assets/${name}.css'>`,
-              { headers: { "content-type": "text/html" } }
+              {
+                headers: {
+                  "cache-control": rollback
+                    ? "private, no-store"
+                    : "private, no-cache",
+                  "content-type": "text/html",
+                },
+              }
             );
           }
           case "/assets/home.js":
@@ -86,7 +97,7 @@ test.each([false, true])(
         "run",
         new URL("./smoke-deployment.ts", import.meta.url).pathname,
         server.url.href,
-        "expected-sha",
+        rollback ? "" : "expected-sha",
         "expected-version",
       ],
       stdout: "pipe",

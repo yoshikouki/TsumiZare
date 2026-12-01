@@ -19,7 +19,6 @@ test("the Worker binds script nonces to individual HTML responses", async ({
 
   expect(policy).toContain("base-uri 'none'");
   expect(nonce).toBeTruthy();
-  expect(first.headers()["cache-control"]).toContain("no-store");
   expect(await first.text()).toContain(`nonce="${nonce}"`);
   expect(
     second.headers()["content-security-policy"]?.match(NONCE)?.groups?.nonce
@@ -35,6 +34,35 @@ test("the Worker binds script nonces to individual HTML responses", async ({
   expect(beaconNonce).toBeTruthy();
   expect(beacon).toContain(`nonce="${beaconNonce}"`);
 });
+
+for (const path of ["/", "/modes/no-tick"]) {
+  test(`${path}: conditional HTML requests get a full response with a fresh nonce`, async ({
+    request,
+  }) => {
+    const responses = await Promise.all([
+      request.get(path),
+      request.get(path, { headers: { "If-None-Match": "*" } }),
+      request.get(path, {
+        headers: { "If-Modified-Since": new Date().toUTCString() },
+      }),
+    ]);
+    const nonces = await Promise.all(
+      responses.map(async (response) => {
+        const headers = response.headers();
+        expect(response.status()).toBe(200);
+        expect(headers["cache-control"]).toBe("private, no-cache");
+        expect(headers.etag).toBeUndefined();
+        expect(headers["last-modified"]).toBeUndefined();
+        const nonce =
+          headers["content-security-policy"]?.match(NONCE)?.groups?.nonce;
+        expect(nonce).toBeTruthy();
+        expect(await response.text()).toContain(`nonce="${nonce}"`);
+        return nonce;
+      })
+    );
+    expect(new Set(nonces).size).toBe(responses.length);
+  });
+}
 
 test("HTML, Flight, JSON, missing pages and static files have nosniff", async ({
   request,
