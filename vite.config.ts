@@ -6,7 +6,6 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   define: {
-    "process.env.SATORI_STANDALONE": JSON.stringify("0"),
     "process.env.JEST_WORKER_ID": "undefined",
   },
   plugins: [
