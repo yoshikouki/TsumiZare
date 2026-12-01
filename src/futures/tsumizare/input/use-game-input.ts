@@ -26,9 +26,7 @@ function swipeCommand(dx: number, dy: number, up: Input) {
   if (absX > absY) {
     return dx > 0 ? RIGHT : LEFT;
   }
-  if (absY < SWIPE_THRESHOLD * 3) {
-    return dy > 0 ? DOWN : up;
-  }
+  return dy > 0 ? DOWN : up;
 }
 
 export function useGameInput(

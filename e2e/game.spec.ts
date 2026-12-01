@@ -160,7 +160,7 @@ test.describe("touch controls", () => {
     viewport: devices["Pixel 7"].viewport,
   });
 
-  test("a swipe moves the block in stacking mode", async ({
+  test("horizontal and fast vertical swipes move the block in stacking mode", async ({
     page,
     context,
   }) => {
@@ -173,7 +173,10 @@ test.describe("touch controls", () => {
       active
         .first()
         .evaluate((cell) => Number(getComputedStyle(cell).gridColumnStart));
-    const before = await column();
+    const row = () =>
+      active
+        .first()
+        .evaluate((cell) => Number(getComputedStyle(cell).gridRowStart));
     const bounds = await board.boundingBox();
     if (!bounds) {
       throw new Error("The game board is not visible");
@@ -181,18 +184,29 @@ test.describe("touch controls", () => {
     const x = bounds.x + bounds.width / 2;
     const y = bounds.y + bounds.height / 2;
     const touch = await context.newCDPSession(page);
-    await touch.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [{ x, y }],
-    });
-    await touch.send("Input.dispatchTouchEvent", {
-      type: "touchMove",
-      touchPoints: [{ x: bounds.x + bounds.width / 4, y }],
-    });
-    await touch.send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    });
-    await expect.poll(column).toBe(before - 1);
+    async function swipe(dx: number, dy: number) {
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x, y }],
+      });
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: x + dx, y: y + dy }],
+      });
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+    }
+
+    const initialColumn = await column();
+    await swipe(-bounds.width / 4, 0);
+    await expect.poll(column).toBe(initialColumn - 1);
+
+    const initialRow = await row();
+    await swipe(0, 120);
+    await expect.poll(row).toBe(initialRow + 1);
+    await swipe(0, -120);
+    await expect.poll(row).toBe(initialRow);
   });
 });
