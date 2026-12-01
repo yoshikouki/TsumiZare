@@ -138,8 +138,22 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-.board-grid {
+.board-surface {
   --board-gap: var(--spacing);
+  /* 3.75rem for the toolbar and 1rem below the board. The last row has no gap. */
+  --board-max-height: calc(100svh - 4.75rem);
+  max-inline-size: min(
+    var(--container-xs),
+    calc(
+      (var(--board-max-height) + var(--board-gap)) *
+      var(--board-cols) /
+      var(--board-rows) -
+      var(--board-gap)
+    )
+  );
+}
+
+.board-grid {
   --board-columns: repeat(var(--board-cols), minmax(0, 1fr));
   --row-pitch: calc((100cqw + var(--board-gap)) / var(--board-cols));
 
