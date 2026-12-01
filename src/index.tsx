@@ -4,10 +4,30 @@ import {
 } from "@yoshikouki/hono-file-router";
 import { rscRenderer } from "@yoshikouki/hono-rsc-renderer";
 import { Hono } from "hono";
+import { NONCE, secureHeaders } from "hono/secure-headers";
 import { Document } from "@/components/document";
 import type { AppEnv } from "@/lib/app-env";
 
 const app = new Hono<AppEnv>({ strict: false });
+
+app.use(
+  "*",
+  secureHeaders({
+    strictTransportSecurity: "max-age=15552000",
+    contentSecurityPolicy: import.meta.env.PROD
+      ? {
+          defaultSrc: ["'self'"],
+          baseUri: ["'none'"],
+          objectSrc: ["'none'"],
+          // Satori compiles its layout engine from WebAssembly in the browser.
+          scriptSrc: ["'self'", NONCE, "'wasm-unsafe-eval'"],
+          styleSrcAttr: ["'unsafe-inline'"],
+          imgSrc: ["'self'", "data:"],
+          connectSrc: ["'self'", "https://cloudflareinsights.com"],
+        }
+      : undefined,
+  })
+);
 
 app.use(
   "*",
@@ -16,11 +36,15 @@ app.use(
       <Document
         pathname={c.req.path}
         analytics={new URL(c.req.url).hostname === "tsumizare.app"}
+        nonce={c.get("secureHeadersNonce")}
       >
         {props.children}
       </Document>
     ),
-    { onError: (error) => console.error(error) }
+    {
+      getNonce: (c) => c.get("secureHeadersNonce"),
+      onError: (error) => console.error(error),
+    }
   )
 );
 
