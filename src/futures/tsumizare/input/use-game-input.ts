@@ -56,7 +56,12 @@ export function useGameInput(
     };
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.ctrlKey || event.metaKey || event.altKey) {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      ) {
         return;
       }
       const { status } = runner.getGame();
@@ -72,10 +77,9 @@ export function useGameInput(
       ) {
         return;
       }
-      // Enter is the only bound key that also activates a focused control.
+      // Leave native keyboard activation available on focused controls.
       if (
-        status !== "playing" &&
-        event.key === "Enter" &&
+        (event.key === "Enter" || event.key === " ") &&
         event.target instanceof Element &&
         event.target.closest('a, button, input, select, textarea, [role="tab"]')
       ) {

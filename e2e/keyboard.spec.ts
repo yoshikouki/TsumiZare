@@ -35,6 +35,40 @@ test("P resumes a game paused with the pause button", async ({ page }) => {
   await expect(resume).toHaveCount(0);
 });
 
+test("Space activates the focused pause button in standard mode", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  const pause = page.getByRole("button", { name: "一時停止" });
+  await pause.focus();
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("button", { name: "再開" })).toBeVisible();
+});
+
+test("Enter activates the focused pause button without placing a block", async ({
+  page,
+}) => {
+  await page.goto("/modes/no-tick");
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  const pause = page.getByRole("button", { name: "一時停止" });
+  await pause.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "再開" })).toBeVisible();
+  await expect(page.locator('[data-state="filled"]')).toHaveCount(0);
+});
+
+test("Tab moves from the home link to Play on the ready screen", async ({
+  page,
+}) => {
+  await page.goto("/modes/no-tick");
+  const play = page.getByRole("button", { name: "Play", exact: true });
+  await expect(play).toBeEnabled();
+  await page.getByRole("banner").getByRole("link").focus();
+  await page.keyboard.press("Tab");
+  await expect(play).toBeFocused();
+});
+
 test("Enter places a block in stacking mode", async ({ page }) => {
   await openGame(page, "/modes/no-tick");
   const board = page.getByRole("region", { name: "ゲーム盤" });

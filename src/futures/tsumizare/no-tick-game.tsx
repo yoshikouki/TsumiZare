@@ -35,6 +35,7 @@ export const NoTickGame = () => {
     >
       {/* Game Header */}
       <div
+        inert={status !== "playing"}
         className={cn(
           "flex w-full max-w-xs justify-between pt-4 pb-1 opacity-100 transition-all duration-200",
           status === "ready" && "pointer-events-none opacity-0"
