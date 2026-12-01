@@ -30,7 +30,7 @@ export const TsumiZare = () => {
       {/* Game Header */}
       <div
         className={cn(
-          "flex w-full max-w-xs justify-between pt-4 pb-1 opacity-100 transition-all duration-200",
+          "flex w-full max-w-xs shrink-0 justify-between pt-4 pb-1 opacity-100 transition-all duration-200",
           status === "ready" && "pointer-events-none opacity-0"
         )}
       >
@@ -121,7 +121,10 @@ export const TsumiZare = () => {
         </GameControlContainer>
 
         {/* Finish result */}
-        <GameControlContainer isVisible={status === "finished"}>
+        <GameControlContainer
+          isVisible={status === "finished"}
+          className="max-h-full justify-start overflow-y-auto"
+        >
           <ResultViewer
             score={result.score}
             filledCellsNumber={result.filledRowsNumber * rules.cols}

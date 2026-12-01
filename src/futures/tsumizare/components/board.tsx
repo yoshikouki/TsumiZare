@@ -39,13 +39,13 @@ export const Board = ({
     <section
       aria-label="ゲーム盤"
       className={cn(
-        "flex h-full w-full flex-col items-center px-4 motion-safe:transition-[filter] motion-safe:duration-200",
+        "flex min-h-0 w-full flex-1 flex-col items-center px-4 motion-safe:transition-[filter] motion-safe:duration-200",
         game.status === "paused" && "blur-xs"
       )}
       ref={boardRef}
     >
       <div
-        className="@container relative mb-4 w-full max-w-xs"
+        className="board-surface @container relative mb-4 w-full"
         ref={gridRef}
         style={dimensions}
       >
