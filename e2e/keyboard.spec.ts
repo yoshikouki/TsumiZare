@@ -69,6 +69,17 @@ test("Tab moves from the home link to Play on the ready screen", async ({
   await expect(play).toBeFocused();
 });
 
+test("Shift+Tab skips the hidden home link during play", async ({ page }) => {
+  await page.goto("/");
+  const home = page
+    .getByRole("banner", { includeHidden: true })
+    .getByRole("link", { includeHidden: true });
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "一時停止" }).focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(home).not.toBeFocused();
+});
+
 test("Enter places a block in stacking mode", async ({ page }) => {
   await openGame(page, "/modes/no-tick");
   const board = page.getByRole("region", { name: "ゲーム盤" });
