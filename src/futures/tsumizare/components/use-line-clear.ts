@@ -1,5 +1,6 @@
 import type { Block, Game, GameRunner } from "blocky-game";
-import { type RefObject, useEffect, useState } from "react";
+import type { RefObject } from "react";
+import { useEffect, useState } from "react";
 
 const FALL_EASING =
   "linear(0, 0.049 15%, 0.25 34%, 0.54 50%, 1 68%, 0.965 78%, 0.955 82%, 0.965 86%, 1 94%, 1)";

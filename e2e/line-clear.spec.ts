@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const BOARD = 'section[aria-label="ゲーム盤"]';
 const ROW = "[data-row-id]";

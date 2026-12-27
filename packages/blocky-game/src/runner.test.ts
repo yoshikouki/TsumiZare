@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
 import { mock } from "node:test";
-import { createGame, createGameRunner, type GameEvent } from "./index";
+import type { GameEvent } from "./index";
+import { createGame, createGameRunner } from "./index";
 
 let now = 0;
 let restoreClock: () => void;
