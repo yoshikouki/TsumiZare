@@ -1,10 +1,9 @@
 import { expect, test } from "bun:test";
+import type { Command, Game } from "../index";
 import {
   BLOCKS,
   cellVariant,
-  type Command,
   createGame,
-  type Game,
   msUntilNextStep,
   step,
 } from "../index";

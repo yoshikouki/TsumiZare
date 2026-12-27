@@ -1,6 +1,7 @@
 "use client";
 
-import { createGame, createGameRunner, type GameRunner } from "blocky-game";
+import type { GameRunner } from "blocky-game";
+import { createGame, createGameRunner } from "blocky-game";
 import { createContext, useContext, useEffect, useState } from "react";
 
 export const GameSessionContext = createContext<GameRunner | null>(null);

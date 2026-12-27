@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 async function openGame(page: Page, path: string) {
   // The server renders the ready screen before the client installs its keyboard listener.

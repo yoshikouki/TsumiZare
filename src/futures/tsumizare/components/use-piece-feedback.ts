@@ -5,7 +5,8 @@ import type {
   GameEvent,
   GameRunner,
 } from "blocky-game";
-import { type RefObject, useEffect } from "react";
+import type { RefObject } from "react";
+import { useEffect } from "react";
 
 // A move blocked by the floor is part of ordinary play, so it leaves the
 // board still.
