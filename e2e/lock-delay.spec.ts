@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 // Moves every 150ms, well inside the 500ms lock wait.
 const STEER_INTERVAL = 150;

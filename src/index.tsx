@@ -1,7 +1,5 @@
-import {
-  createFileRouter,
-  type HonoRouteSource,
-} from "@yoshikouki/hono-file-router";
+import type { HonoRouteSource } from "@yoshikouki/hono-file-router";
+import { createFileRouter } from "@yoshikouki/hono-file-router";
 import { rscRenderer } from "@yoshikouki/hono-rsc-renderer";
 import { Hono } from "hono";
 import { NONCE, secureHeaders } from "hono/secure-headers";

@@ -1,11 +1,7 @@
-import { cellVariant, type Game } from "blocky-game";
-import {
-  type CSSProperties,
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-} from "react";
+import type { Game } from "blocky-game";
+import { cellVariant } from "blocky-game";
+import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { allowsMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { useGameSession } from "../game-session";

@@ -1,14 +1,14 @@
+import type { Block, BlockPosition, BlockShape } from "./block.js";
 import {
   BLOCKS,
-  type Block,
-  type BlockPosition,
-  type BlockShape,
   isCellBelowBlock,
   isFilledBlockCell,
   rotateShape,
 } from "./block.js";
-import { createRow, type Row } from "./board.js";
-import { initResult, type Result, scoreClear } from "./result.js";
+import type { Row } from "./board.js";
+import { createRow } from "./board.js";
+import type { Result } from "./result.js";
+import { initResult, scoreClear } from "./result.js";
 
 export interface Rules {
   cols: number;

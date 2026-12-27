@@ -1,11 +1,7 @@
-import { emitKeypressEvents, type Key } from "node:readline";
-import {
-  type CellVariant,
-  cellVariant,
-  createGame,
-  createGameRunner,
-  type Game,
-} from "blocky-game";
+import type { Key } from "node:readline";
+import { emitKeypressEvents } from "node:readline";
+import type { CellVariant, Game } from "blocky-game";
+import { cellVariant, createGame, createGameRunner } from "blocky-game";
 
 const { stdin, stdout } = process;
 if (!(stdin.isTTY && stdout.isTTY)) {

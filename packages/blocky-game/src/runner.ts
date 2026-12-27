@@ -1,10 +1,5 @@
-import {
-  type Command,
-  type Game,
-  type GameEvent,
-  msUntilNextStep,
-  step,
-} from "./core/game.js";
+import type { Command, Game, GameEvent } from "./core/game.js";
+import { msUntilNextStep, step } from "./core/game.js";
 
 type InputCommand = Exclude<Command, { type: "advance" }>;
 type Listener = (game: Game, events: GameEvent[]) => void;

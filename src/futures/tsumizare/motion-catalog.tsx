@@ -1,14 +1,7 @@
 "use client";
 
-import {
-  BLOCKS,
-  type Block,
-  createGame,
-  createGameRunner,
-  type Game,
-  type GameRunner,
-  step,
-} from "blocky-game";
+import type { Block, Game, GameRunner } from "blocky-game";
+import { BLOCKS, createGame, createGameRunner, step } from "blocky-game";
 import { useGame } from "blocky-game/react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";

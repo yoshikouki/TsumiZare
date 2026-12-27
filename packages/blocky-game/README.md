@@ -25,12 +25,12 @@ import type { GameRunner } from "blocky-game";
 import { useGame } from "blocky-game/react";
 
 export function Game({ runner }: { runner: GameRunner }) {
-	const game = useGame(runner);
-	return (
-		<button onClick={() => runner.send({ type: "start" })} type="button">
-			Start game ({game.status})
-		</button>
-	);
+  const game = useGame(runner);
+  return (
+    <button onClick={() => runner.send({ type: "start" })} type="button">
+      Start game ({game.status})
+    </button>
+  );
 }
 ```
 
