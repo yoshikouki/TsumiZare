@@ -30,7 +30,7 @@
     "react-dom": "19.3.1",
     "satori": "^0.67.1",
     "tailwind-merge": "^3.7.3",
-    "hono": "^4.13.26",
+    "hono": "^5.0.5",
     "@yoshikouki/hono-file-router": "github:yoshikouki/hono-kit#f80daa6be994156fcc307dcc83b91558ad8caf5e",
     "@yoshikouki/hono-rsc-renderer": "github:yoshikouki/hono-kit#f80daa6be994156fcc307dcc83b91558ad8caf5e",
     "@fontsource-variable/inter": "^5.3.2"
