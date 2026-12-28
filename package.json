@@ -47,7 +47,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "@vitejs/plugin-rsc": "^0.5.41",
     "@vitejs/plugin-react": "^6.4.0",
     "@rolldown/plugin-babel": "^0.3.2",
